@@ -31,7 +31,6 @@ A simplified industrial AGV that autonomously transports materials between facto
 - Follows a **black line** using 3 IR sensors
 - Reads **RFID tags** at each station to know its location
 - Detects and avoids **obstacles** using an ultrasonic sensor
-- Simulates **loading and unloading** with a servo motor
 - Always travels **clockwise** — no reverse, no U-turns
 
 ---
@@ -48,7 +47,6 @@ A simplified industrial AGV that autonomously transports materials between facto
 | RFID Reader | MFRC522 | 1 |
 | RFID Tags | Mifare 1K Cards / Key Fobs | 4 |
 | Ultrasonic Sensor | HC-SR04 | 1 |
-| Servo Motor | SG90 | 1 |
 | Battery | 18650 Battery Pack (7.4V) | 1 |
 | Power Switch | ON/OFF Toggle Switch | 1 |
 | Wheels | Rubber Wheels + Caster | 1 set |
@@ -108,8 +106,8 @@ The robot moves on a **continuous clockwise loop** — no dead ends, no U-turns.
 
 | HC-SR04 Pin | ESP32 GPIO |
 |---|---|
-| TRIG | GPIO 5 |
-| ECHO | GPIO 18 |
+| TRIG | GPIO 16 |
+| ECHO | GPIO 17 |
 | VCC | 5V |
 | GND | GND |
 
@@ -125,13 +123,7 @@ The robot moves on a **continuous clockwise loop** — no dead ends, no U-turns.
 | 3.3V | 3.3V |
 | GND | GND |
 
-### SG90 Servo → ESP32
 
-| Servo Wire | ESP32 GPIO |
-|---|---|
-| Signal (orange) | GPIO 13 |
-| VCC (red) | 5V |
-| GND (brown) | GND |
 
 ---
 
@@ -155,9 +147,7 @@ AGV_Material_Delivery/
 ├── rfid/
 │   ├── rfid.h
 │   └── rfid.cpp                   MFRC522 card UID reader
-├── servo/
-│   ├── servo.h
-│   └── servo.cpp                  SG90 load/unload/idle control
+
 ├── station/
 │   ├── station.h                  StationID enum, DeliveryJob struct
 │   └── station.cpp                UID-to-station mapping
@@ -224,8 +214,6 @@ arduino-cli board listall esp32
 # RFID library (MFRC522)
 arduino-cli lib install "MFRC522"
 
-# Servo library for ESP32
-arduino-cli lib install "ESP32Servo"
 
 # Verify installed libraries
 arduino-cli lib list
@@ -235,7 +223,6 @@ arduino-cli lib list
 
 ```bash
 arduino-cli lib search MFRC522
-arduino-cli lib search ESP32Servo
 ```
 
 ---
@@ -325,8 +312,11 @@ arduino-cli board listall | grep esp32
 arduino-cli monitor \
   --port /dev/ttyUSB0 \
   --config baudrate=115200
+```
 
-# Or use screen (built-in Linux tool)
+> **CRITICAL:** Opening the serial monitor in Linux often puts the ESP32 into a paused "bootloader" state. **You MUST press the `EN` (Reset) button** on the ESP32 board immediately after opening the monitor for it to boot and print output!
+
+```bash
 screen /dev/ttyUSB0 115200
 
 # Or use minicom
@@ -405,11 +395,7 @@ All tunable parameters are in `config/constants.h`:
 | `MOTOR_TURN_SPEED` | `80` | Inner wheel speed during turns |
 | `MOTOR_MAX_SPEED` | `220` | Maximum allowed PWM |
 | `ULTRASONIC_OBSTACLE_CM` | `20.0` | Stop if obstacle closer than this (cm) |
-| `STATION_STOP_MS` | `3000` | Pause at station before servo (ms) |
-| `SERVO_ACTION_MS` | `1500` | Servo travel completion time (ms) |
-| `SERVO_IDLE_ANGLE` | `90` | Neutral servo position (degrees) |
-| `SERVO_LOAD_ANGLE` | `10` | Loading position (degrees) |
-| `SERVO_UNLOAD_ANGLE` | `10` | Unloading position (degrees) |
+| `STATION_STOP_MS` | `3000` | Pause at station (ms) |
 
 All GPIO pins are in `config/pins.h`.
 
@@ -433,7 +419,7 @@ All GPIO pins are in `config/pins.h`.
                      ▼
 ┌─────────────────────────────────────────────────┐
 │                  LOADING                        │
-│    Wait 3s → servo.load() → servo.idle()        │
+│    Wait for STATION_STOP_MS                     │
 └────────────────────┬────────────────────────────┘
                      │ timer done
                      ▼
@@ -446,7 +432,7 @@ All GPIO pins are in `config/pins.h`.
                      ▼
 ┌─────────────────────────────────────────────────┐
 │                 UNLOADING                       │
-│    Wait 3s → servo.unload() → servo.idle()      │
+│    Wait for STATION_STOP_MS                     │
 └────────────────────┬────────────────────────────┘
                      │ timer done
                      ▼

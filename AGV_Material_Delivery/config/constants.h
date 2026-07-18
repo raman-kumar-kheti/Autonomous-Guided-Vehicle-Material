@@ -14,7 +14,7 @@
 #define CONSTANTS_H
 
 // ── Debug ─────────────────────────────────────────────────────
-#define AGV_DEBUG  0    // 1 = Serial output ON | 0 = OFF (production)
+#define AGV_DEBUG  1    // 1 = Serial output ON | 0 = OFF (production)
 
 // ── Motor PWM (ESP32 LEDC) ────────────────────────────────────
 #define MOTOR_PWM_CHANNEL_A   0
