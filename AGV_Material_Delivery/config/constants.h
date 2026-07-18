@@ -14,7 +14,7 @@
 #define CONSTANTS_H
 
 // ── Debug ─────────────────────────────────────────────────────
-#define AGV_DEBUG  1    // 1 = Serial output ON | 0 = OFF (production)
+#define AGV_DEBUG  0    // 1 = Serial output ON | 0 = OFF (production)
 
 // ── Motor PWM (ESP32 LEDC) ────────────────────────────────────
 #define MOTOR_PWM_CHANNEL_A   0
@@ -37,14 +37,8 @@
 #define ULTRASONIC_TIMEOUT_US    30000UL // Max echo wait (µs)
 #define ULTRASONIC_POLL_MS       80UL    // How often to ping (ms)
 
-// ── Servo Angles ─────────────────────────────────────────────
-#define SERVO_IDLE_ANGLE     90    // Neutral / travel position
-#define SERVO_LOAD_ANGLE     10    // Arm down — simulates picking up
-#define SERVO_UNLOAD_ANGLE   10    // Arm down — simulates placing down
-
 // ── Station Timing ───────────────────────────────────────────
 #define STATION_STOP_MS    3000   // Pause at station before servo (ms)
-#define SERVO_ACTION_MS    1500   // Time for servo travel to complete (ms)
 
 // ── RFID Station UIDs ─────────────────────────────────────────
 // Replace placeholders with your actual card UIDs (UPPERCASE)

@@ -9,13 +9,11 @@ static const float CORRECTION_FACTOR = 80.0f;
 Navigation::Navigation(Motor&      motor,
                        LineSensor& lineSensor,
                        Ultrasonic& ultrasonic,
-                       RFID&       rfid,
-                       ServoMotor& servo)
+                       RFID&       rfid)
     : _motor(motor),
       _lineSensor(lineSensor),
       _ultrasonic(ultrasonic),
       _rfid(rfid),
-      _servo(servo),
       _state(AgvState::IDLE),
       _job({ StationID::NONE, StationID::NONE }),
       _obstacleWasDetected(false),
@@ -90,12 +88,6 @@ void Navigation::handleLoading() {
 
     if (elapsed < STATION_STOP_MS) return;  // Waiting phase
 
-    if (elapsed < STATION_STOP_MS + SERVO_ACTION_MS) {
-        if (elapsed < STATION_STOP_MS + 50) _servo.load();
-        return;
-    }
-
-    _servo.idle();
     LOG("Loading complete");
     transitionTo(AgvState::MOVE_TO_DESTINATION);
 }
@@ -117,12 +109,6 @@ void Navigation::handleUnloading() {
 
     if (elapsed < STATION_STOP_MS) return;
 
-    if (elapsed < STATION_STOP_MS + SERVO_ACTION_MS) {
-        if (elapsed < STATION_STOP_MS + 50) _servo.unload();
-        return;
-    }
-
-    _servo.idle();
     LOG("Unloading complete");
     transitionTo(AgvState::RETURN_TO_CHARGING);
 }

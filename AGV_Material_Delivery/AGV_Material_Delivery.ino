@@ -55,7 +55,6 @@
 #include "line_sensor/line_sensor.h"
 #include "ultrasonic/ultrasonic.h"
 #include "rfid/rfid.h"
-#include "servo/servo.h"
 #include "station/station.h"
 #include "navigation/navigation.h"
 
@@ -64,10 +63,9 @@ Motor      motor;
 LineSensor lineSensor;
 Ultrasonic ultrasonic;
 RFID       rfid;
-ServoMotor servoMotor;
 
 // ── Navigation controller ─────────────────────────────────────
-Navigation navigation(motor, lineSensor, ultrasonic, rfid, servoMotor);
+Navigation navigation(motor, lineSensor, ultrasonic, rfid);
 
 // ── setup() — initialize hardware only ───────────────────────
 void setup() {
@@ -85,7 +83,6 @@ void setup() {
     lineSensor.begin();
     ultrasonic.begin();
     rfid.begin();
-    servoMotor.begin();
 
     // Initialize navigation (must be last)
     navigation.begin();

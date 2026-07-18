@@ -40,7 +40,6 @@
 #include "line_sensor/line_sensor.h"
 #include "ultrasonic/ultrasonic.h"
 #include "rfid/rfid.h"
-#include "servo/servo.h"
 #include "station/station.h"
 
 // ── FSM States ────────────────────────────────────────────────
@@ -59,8 +58,7 @@ public:
     Navigation(Motor&       motor,
                LineSensor&  lineSensor,
                Ultrasonic&  ultrasonic,
-               RFID&        rfid,
-               ServoMotor&  servo);
+               RFID&        rfid);
 
     /** Initialize and set state to IDLE. Call once in setup(). */
     void begin();
@@ -89,7 +87,6 @@ private:
     LineSensor& _lineSensor;
     Ultrasonic& _ultrasonic;
     RFID&       _rfid;
-    ServoMotor& _servo;
 
     // State machine
     AgvState    _state;

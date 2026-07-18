@@ -28,11 +28,9 @@
 #define PIN_IR_RIGHT    36
 
 // ── Ultrasonic Sensor: HC-SR04 ───────────────────────────────
-#define PIN_ULTRASONIC_TRIG   5
-#define PIN_ULTRASONIC_ECHO   18
+#define PIN_ULTRASONIC_TRIG   16
+#define PIN_ULTRASONIC_ECHO   17
 
-// ── Servo Motor: SG90 ────────────────────────────────────────
-#define PIN_SERVO   13      // GPIO 13 avoids SPI MISO conflict
 
 // ── RFID Reader: MFRC522 (Hardware SPI) ──────────────────────
 // Hardware SPI pins on ESP32 are fixed:
