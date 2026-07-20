@@ -149,6 +149,16 @@ bool Navigation::followLineStep() {
         _obstacleWasDetected = false;
     }
 
+    if (_lineSensor.isAtJunction()) {
+        _motor.stop();
+        LOG("Intersection detected — stopping for 3 seconds");
+        delay(3000); // Wait at the station
+        // Drive forward a tiny bit to clear the black line so it doesn't get stuck
+        _motor.setSpeed(MOTOR_BASE_SPEED, MOTOR_BASE_SPEED);
+        delay(400); 
+        return true;
+    }
+
     float error      = _lineSensor.getError();
     float correction = error * CORRECTION_FACTOR;
 
