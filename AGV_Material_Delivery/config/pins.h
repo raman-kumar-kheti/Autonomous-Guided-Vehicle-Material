@@ -25,7 +25,7 @@
 // ESP32 GPIO 34/35/36 are input-only — no pull configuration needed
 #define PIN_IR_LEFT     34
 #define PIN_IR_CENTER   35
-#define PIN_IR_RIGHT    36
+#define PIN_IR_RIGHT    13    // Moved from 36 to 13 (Servo pin freed)
 
 // ── Ultrasonic Sensor: HC-SR04 ───────────────────────────────
 #define PIN_ULTRASONIC_TRIG   16

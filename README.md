@@ -43,7 +43,7 @@ A simplified industrial AGV that autonomously transports materials between facto
 | Motor Driver | L298N H-Bridge | 1 |
 | DC Gear Motors | 3V–6V Geared DC Motor | 2 |
 | Robot Chassis | 2WD Smart Car Chassis | 1 |
-| IR Line Sensors | 3-Channel IR Sensor Module | 1 |
+| IR Line Sensors | Individual IR Sensor Modules | 3 |
 | RFID Reader | MFRC522 | 1 |
 | RFID Tags | Mifare 1K Cards / Key Fobs | 4 |
 | Ultrasonic Sensor | HC-SR04 | 1 |

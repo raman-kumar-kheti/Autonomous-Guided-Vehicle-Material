@@ -42,9 +42,9 @@
 
 // ── RFID Station UIDs ─────────────────────────────────────────
 // Replace placeholders with your actual card UIDs (UPPERCASE)
-#define RFID_UID_WAREHOUSE    "AA:BB:CC:DD"   // Station A — Warehouse
-#define RFID_UID_PROD_LINE1   "11:22:33:44"   // Station B — Production Line 1
-#define RFID_UID_PROD_LINE2   "55:66:77:88"   // Station C — Production Line 2
-#define RFID_UID_CHARGING     "99:AA:BB:CC"   // Station D — Charging Station
+#define RFID_UID_WAREHOUSE    "4D:FD:39:03"   // Station A — Warehouse
+#define RFID_UID_PROD_LINE1   "F3:6C:67:28"   // Station B — Production Line 1
+#define RFID_UID_PROD_LINE2   "00:00:00:00"   // Station C — Production Line 2 (Update this!)
+#define RFID_UID_CHARGING     "77:88:99:00"   // Station D — Charging Station (Update this!)
 
 #endif // CONSTANTS_H
