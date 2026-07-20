@@ -12,13 +12,13 @@
 
 // ── Motor Driver: L298N ──────────────────────────────────────
 // Motor A = Left Wheel
-#define PIN_MOTOR_A_IN1   25
-#define PIN_MOTOR_A_IN2   26
+#define PIN_MOTOR_A_IN1   26    // Swapped to reverse direction
+#define PIN_MOTOR_A_IN2   25    // Swapped to reverse direction
 #define PIN_MOTOR_A_ENA   32    // PWM speed (LEDC channel A)
 
 // Motor B = Right Wheel
-#define PIN_MOTOR_B_IN3   27
-#define PIN_MOTOR_B_IN4   14
+#define PIN_MOTOR_B_IN3   14    // Swapped to reverse direction
+#define PIN_MOTOR_B_IN4   27    // Swapped to reverse direction
 #define PIN_MOTOR_B_ENB   33    // PWM speed (LEDC channel B)
 
 // ── IR Line Sensors (3-channel module) ───────────────────────

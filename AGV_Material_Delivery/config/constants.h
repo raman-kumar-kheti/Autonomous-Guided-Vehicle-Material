@@ -23,9 +23,9 @@
 #define MOTOR_PWM_RESOLUTION  8      // bits → range 0–255
 
 // ── Motor Speeds (0–255) ──────────────────────────────────────
-#define MOTOR_BASE_SPEED   160   // Straight-line cruise speed
-#define MOTOR_TURN_SPEED    80   // Speed of the SLOWED wheel during turns
-#define MOTOR_MAX_SPEED    220   // Hard cap to protect motors
+#define MOTOR_BASE_SPEED      70    // Cruise speed (0-255)
+#define MOTOR_TURN_SPEED      50    // Speed of inner wheel during a turn
+#define MOTOR_MAX_SPEED       120   // Maximum allowed PWM
 
 // ── IR Line Sensor ────────────────────────────────────────────
 // true  → sensor outputs LOW  when black line is detected (most common)
