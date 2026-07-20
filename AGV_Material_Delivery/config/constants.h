@@ -30,7 +30,7 @@
 // ── IR Line Sensor ────────────────────────────────────────────
 // true  → sensor outputs LOW  when black line is detected (most common)
 // false → sensor outputs HIGH when black line is detected
-#define IR_LINE_IS_LOW  true
+#define IR_LINE_IS_LOW  false
 
 // ── Ultrasonic Obstacle Detection ────────────────────────────
 #define ULTRASONIC_OBSTACLE_CM   20.0f   // Stop if closer than this
